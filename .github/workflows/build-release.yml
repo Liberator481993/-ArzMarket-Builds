@@ -1,0 +1,103 @@
+name: Build verified ArzMarket release
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout builds repository
+        uses: actions/checkout@v4
+      - name: Install LuaJIT and ZIP tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y luajit zip unzip
+      - name: Fetch current release sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/Liberator481993/ArzMarket-NeoMloader/main"
+          mkdir -p stage/release stage/tests releases
+          curl -fsSL "$BASE/ArzMarket_Updater.lua" -o stage/ArzMarket_Updater.lua
+          curl -fsSL "$BASE/release/ArzMarket_Neo.lua" -o stage/release/ArzMarket_Neo.lua
+          curl -fsSL "$BASE/release/update.json" -o stage/release/update.json
+          curl -fsSL "$BASE/tests/client_smoke.lua" -o stage/tests/client_smoke.lua
+          cat > stage/README_INSTALL.txt <<'EOF'
+ArzMarket for Arizona Mobile + NeoMloader
+
+1. Close Arizona Mobile.
+2. Extract ArzMarket_Updater.lua into:
+   /sdcard/Android/media/com.arizona21.game.web/neomloader
+3. Allow replacement of the old ArzMarket_Updater.lua.
+4. Start Arizona Mobile and connect to a server.
+5. The updater downloads and checks the current client automatically.
+
+Do not install this package in desktop MoonLoader or MonetLoader.
+The updater writes diagnostics to LogArz.txt.
+The game API token is stored locally in ArzMarketAuth.json and is not included in logs.
+EOF
+      - name: Validate manifest, checksums and Lua runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("stage")
+          m = json.loads((root / "release/update.json").read_text(encoding="utf-8"))
+          checks = [
+              (root / "release/ArzMarket_Neo.lua", "client_size", "client_sha256"),
+              (root / "ArzMarket_Updater.lua", "updater_size", "updater_sha256"),
+          ]
+          for path, size_key, hash_key in checks:
+              data = path.read_bytes()
+              actual = hashlib.sha256(data).hexdigest()
+              assert len(data) == m[size_key], f"{path}: size mismatch"
+              assert actual == m[hash_key], f"{path}: SHA-256 mismatch"
+              print(f"CHECKSUM_OK {path}: {len(data)} bytes {actual}")
+          assert m["enabled"] is True
+          print("VERSION:", m["version"])
+          PY
+          luajit -b stage/ArzMarket_Updater.lua /tmp/updater.luac
+          luajit -b stage/release/ArzMarket_Neo.lua /tmp/client.luac
+          (cd stage && luajit tests/client_smoke.lua)
+      - name: Package minimal installer ZIP
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c 'import json; print(json.load(open("stage/release/update.json"))["version"])')"
+          ZIP="releases/ArzMarket-${VERSION}-NeoMloader.zip"
+          mkdir -p package
+          cp stage/ArzMarket_Updater.lua stage/README_INSTALL.txt package/
+          rm -f "$ZIP"
+          (cd package && zip -9 "../$ZIP" ArzMarket_Updater.lua README_INSTALL.txt)
+          unzip -t "$ZIP"
+          echo "zip_path=$ZIP" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          sha256sum "$ZIP"
+      - name: Upload verified ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArzMarket-${{ steps.package.outputs.version }}-NeoMloader
+          path: ${{ steps.package.outputs.zip_path }}
+          if-no-files-found: error
+      - name: Publish ZIP in builds repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.package.outputs.zip_path }}"
+          if git diff --cached --quiet; then
+            echo "Package is already published."
+          else
+            git commit -m "Publish ArzMarket ${{ steps.package.outputs.version }} NeoMloader package [skip ci]"
+            git push
+          fi
