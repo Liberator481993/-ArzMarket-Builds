@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect archive
+      - name: Inspect archive and expose source for review
         run: |
           python3 - <<'PY'
-          import zipfile, pathlib, hashlib, re
+          import zipfile, pathlib, hashlib
           p=pathlib.Path("ArzMarket-0.1.7-v2.zip")
           print("ARCHIVE:", p.name)
           print("SIZE:", p.stat().st_size)
@@ -20,21 +20,11 @@ jobs:
           with zipfile.ZipFile(p) as z:
               bad=z.testzip()
               print("ZIP_INTEGRITY:", "OK" if bad is None else "BAD:"+bad)
-              infos=z.infolist()
-              print("ENTRIES:", len(infos))
-              for i in infos:
+              print("ENTRIES:", len(z.infolist()))
+              for i in z.infolist():
                   print(f"{i.file_size:>9}  {i.filename}")
-              print("\\n--- LUA FILE SUMMARY ---")
-              for i in infos:
-                  if i.filename.lower().endswith(".lua"):
-                      data=z.read(i.filename)
-                      print(f"LUA {i.filename}: {len(data)} bytes; header={data[:16]!r}")
-                      if data.startswith(b"\\x1bLua"):
-                          print("  BYTECODE: Lua bytecode header detected")
-                      else:
-                          try:
-                              data.decode("utf-8")
-                              print("  TEXT: UTF-8 decodable")
-                          except UnicodeDecodeError:
-                              print("  TEXT: not UTF-8")
+              for name in ["release/ArzMarket_Neo.lua", "ArzMarket_Updater.lua", "tests/client_smoke.lua", "release/update.json"]:
+                  print("\\n========== FILE: "+name+" ==========")
+                  data=z.read(name)
+                  print(data.decode("utf-8", errors="replace"))
           PY
