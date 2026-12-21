@@ -1,8 +1,8 @@
 # Release archives
 
 - [ArzMarket 0.1.11 — NeoMloader installer](./ArzMarket-0.1.11-NeoMloader.zip)
-  - ZIP size: 4,866 bytes
-  - SHA-256: `e3e5dc3ff0a8fdac9a6e89f3071beaf84bd04ba336ed83057021e9a45d8527ca`
+  - ZIP size: 4,865 bytes
+  - SHA-256: `67606d6b0b41951aec7c6dea2270eddc0dc2841018dd332843bfcb4634510551`
   - Verified: ZIP integrity, manifest checksums, LuaJIT syntax, mocked client runtime.
   - Device test: pending.
 
