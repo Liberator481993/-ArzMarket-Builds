@@ -73,7 +73,8 @@ jobs:
           mkdir -p package
           cp stage/ArzMarket_Updater.lua stage/README_INSTALL.txt package/
           rm -f "$ZIP"
-          (cd package && zip -9 "../$ZIP" ArzMarket_Updater.lua README_INSTALL.txt)
+          touch -t 198001010000 package/ArzMarket_Updater.lua package/README_INSTALL.txt
+          (cd package && zip -X -9 "../$ZIP" ArzMarket_Updater.lua README_INSTALL.txt)
           unzip -t "$ZIP"
           echo "zip_path=$ZIP" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
