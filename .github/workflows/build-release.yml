@@ -26,19 +26,19 @@ jobs:
           curl -fsSL "$BASE/release/update.json" -o stage/release/update.json
           curl -fsSL "$BASE/tests/client_smoke.lua" -o stage/tests/client_smoke.lua
           cat > stage/README_INSTALL.txt <<'EOF'
-ArzMarket for Arizona Mobile + NeoMloader
-
-1. Close Arizona Mobile.
-2. Extract ArzMarket_Updater.lua into:
-   /sdcard/Android/media/com.arizona21.game.web/neomloader
-3. Allow replacement of the old ArzMarket_Updater.lua.
-4. Start Arizona Mobile and connect to a server.
-5. The updater downloads and checks the current client automatically.
-
-Do not install this package in desktop MoonLoader or MonetLoader.
-The updater writes diagnostics to LogArz.txt.
-The game API token is stored locally in ArzMarketAuth.json and is not included in logs.
-EOF
+          ArzMarket for Arizona Mobile + NeoMloader
+          
+          1. Close Arizona Mobile.
+          2. Extract ArzMarket_Updater.lua into:
+             /sdcard/Android/media/com.arizona21.game.web/neomloader
+          3. Allow replacement of the old ArzMarket_Updater.lua.
+          4. Start Arizona Mobile and connect to a server.
+          5. The updater downloads and checks the current client automatically.
+          
+          Do not install this package in desktop MoonLoader or MonetLoader.
+          The updater writes diagnostics to LogArz.txt.
+          The game API token is stored locally in ArzMarketAuth.json and is not included in logs.
+          EOF
       - name: Validate manifest, checksums and Lua runtime
         shell: bash
         run: |
