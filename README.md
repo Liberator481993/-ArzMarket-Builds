@@ -6,9 +6,10 @@
 
 **ArzMarket 0.1.26** (NeoMloader client; updater 1.3.3)
 
-[Скачать ArzMarket-0.1.26-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.26-NeoMloader.zip) (появится после проверки GitHub Actions)
+[Скачать ArzMarket-0.1.26-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.26-NeoMloader.zip)
 
-Размер и SHA-256 будут опубликованы после автоматической сборки.
+Размер: 5 324 байта  
+SHA-256: `dd2d36620f79871b1970ef386053bd47d63184419846126d99a8846a1c1cd485`
 
 ## Установка
 
@@ -24,13 +25,13 @@ ZIP содержит updater и инструкцию; сам клиент заг
 
 - ZIP целостен; updater и инструкция извлекаются без ошибок.
 - LuaJIT проверил синтаксис updater и клиента.
-- Mock runtime smoke test прошёл.
+- Mock runtime smoke test прошёл: `CLIENT_SMOKE_OK`.
 - SHA-256 и размеры файлов совпадают с манифестом.
-- Проверка сборки: [GitHub Actions 50788332161](https://github.com/Liberator481993/-ArzMarket-Builds/actions/runs/50788332161).
+- Проверка сборки: [GitHub Actions 50837157532](https://github.com/Liberator481993/-ArzMarket-Builds/actions/runs/50837157532).
 - **На реальном устройстве версия 0.1.26 ещё не проверена.** В версии добавлена обработка Arizona CEF `onArizonaLoadJs` / `onArizonaLoadHtml` для поиска одноразового игрового API-токена; требуется один тест в Arizona Mobile.
 
 ## Совместимость
 
 Только **Arizona Mobile + NeoMloader**. Не предназначено для desktop MoonLoader или MonetLoader.
 
-Старые архивы 0.1.7, 0.1.10 сохранены отдельно и не удалялись.
+Старые архивы 0.1.7, 0.1.10 и 0.1.11 сохранены отдельно и не удалялись.
