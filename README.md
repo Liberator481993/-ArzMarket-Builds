@@ -35,3 +35,8 @@ ZIP содержит updater и инструкцию; сам клиент заг
 Только **Arizona Mobile + NeoMloader**. Не предназначено для desktop MoonLoader или MonetLoader.
 
 Старые архивы 0.1.7, 0.1.10 и 0.1.11 сохранены отдельно и не удалялись.
+
+
+## Claude technical handoff
+
+A complete source-and-diagnostics bundle for an independent audit of Arizona Mobile CEF token capture on NeoMloader is being assembled by GitHub Actions. The ZIP will be published here as `Claude-ArzMarket-Handoff.zip`.
