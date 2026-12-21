@@ -4,12 +4,12 @@
 
 ## Последняя сборка
 
-**ArzMarket 0.1.10**
+**ArzMarket 0.1.11**
 
-[Скачать ArzMarket-0.1.10-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.10-NeoMloader.zip)
+[Скачать ArzMarket-0.1.11-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.11-NeoMloader.zip)
 
-Размер: 4 904 байта  
-SHA-256: `d02c632e6bd4ce11b467e6208e41631375ab6289a8815187985266254b584a79`
+Размер: 4 866 байт  
+SHA-256: `e3e5dc3ff0a8fdac9a6e89f3071beaf84bd04ba336ed83057021e9a45d8527ca`
 
 ## Установка
 
@@ -19,18 +19,19 @@ SHA-256: `d02c632e6bd4ce11b467e6208e41631375ab6289a8815187985266254b584a79`
 4. Запусти Arizona Mobile и подключись к серверу.
 5. Updater скачает актуальный клиент из основного репозитория и проверит его контрольную сумму.
 
-Клиент обновляется через updater; повторно скачивать ZIP для каждого будущего обновления не потребуется.
+ZIP содержит updater и инструкцию; сам клиент загружается updater'ом автоматически. Для будущих обновлений повторно скачивать ZIP не потребуется.
 
 ## Проверки
 
-- ZIP целостен; внутри находятся updater и инструкция.
+- ZIP целостен; updater и инструкция извлекаются без ошибок.
 - LuaJIT проверил синтаксис updater и клиента.
 - Mock runtime smoke test прошёл.
 - SHA-256 и размеры файлов совпадают с манифестом.
-- **На реальном устройстве версия 0.1.10 ещё не проверена.** Получение настоящего CEF-пакета и API-данных требует теста в Arizona Mobile.
+- Проверка сборки: [GitHub Actions 50788332161](https://github.com/Liberator481993/-ArzMarket-Builds/actions/runs/50788332161).
+- **На реальном устройстве версия 0.1.11 ещё не проверена.** Получение настоящего CEF-пакета и API-данных требует теста в Arizona Mobile.
 
 ## Совместимость
 
 Только **Arizona Mobile + NeoMloader**. Не предназначено для desktop MoonLoader или MonetLoader.
 
-Старый архив `ArzMarket-0.1.7-v2.zip` сохранён и не перезаписывался.
+Старые архивы 0.1.7, 0.1.10 сохранены отдельно и не удалялись.
