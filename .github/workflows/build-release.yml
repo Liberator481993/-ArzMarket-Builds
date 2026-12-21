@@ -70,6 +70,7 @@ jobs:
           set -euo pipefail
           VERSION="$(python3 -c 'import json; print(json.load(open("stage/release/update.json"))["version"])')"
           ZIP="releases/ArzMarket-${VERSION}-NeoMloader.zip"
+          printf "\\nTarget client version: %s\\n" "$VERSION" >> stage/README_INSTALL.txt
           mkdir -p package
           cp stage/ArzMarket_Updater.lua stage/README_INSTALL.txt package/
           rm -f "$ZIP"
