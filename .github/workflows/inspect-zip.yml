@@ -1,9 +1,6 @@
 name: Inspect ArzMarket ZIP
 on:
   push:
-    paths:
-      - 'ArzMarket-0.1.7-v2.zip'
-      - '.github/workflows/inspect-zip.yml'
   workflow_dispatch:
 permissions:
   contents: read
