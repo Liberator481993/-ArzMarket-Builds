@@ -26,6 +26,19 @@ jobs:
               print("ZIP_INTEGRITY:", "OK" if bad is None else "BAD:"+bad)
               print("ENTRIES:", len(z.infolist()))
               z.extractall(".")
+          import json
+          manifest=json.loads(pathlib.Path("release/update.json").read_text())
+          checks=[
+              ("release/ArzMarket_Neo.lua", "client_size", "client_sha256"),
+              ("ArzMarket_Updater.lua", "updater_size", "updater_sha256"),
+          ]
+          for filename, size_key, hash_key in checks:
+              data=pathlib.Path(filename).read_bytes()
+              actual=hashlib.sha256(data).hexdigest()
+              print(f"CHECKSUM {filename}: size={len(data)} expected_size={manifest.get(size_key)} sha256={actual} expected_sha256={manifest.get(hash_key)}")
+              assert len(data)==manifest.get(size_key), f"{filename} size mismatch"
+              assert actual.lower()==str(manifest.get(hash_key,"")).lower(), f"{filename} SHA-256 mismatch"
+          print("MANIFEST_CHECKSUMS_OK")
           PY
           echo "=== LuaJIT syntax checks ==="
           luajit -b release/ArzMarket_Neo.lua /tmp/client.luac
@@ -44,5 +57,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add extracted/
-          git commit -m "Save inspected 0.1.7 source snapshot [skip ci]"
-          git push
+          if git diff --cached --quiet; then
+            echo "Source snapshots already current."
+          else
+            git commit -m "Save inspected 0.1.7 source snapshot [skip ci]"
+            git push
+          fi
