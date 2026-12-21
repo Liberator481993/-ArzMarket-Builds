@@ -4,12 +4,11 @@
 
 ## Последняя сборка
 
-**ArzMarket 0.1.11**
+**ArzMarket 0.1.26** (NeoMloader client; updater 1.3.3)
 
-[Скачать ArzMarket-0.1.11-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.11-NeoMloader.zip)
+[Скачать ArzMarket-0.1.26-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.26-NeoMloader.zip) (появится после проверки GitHub Actions)
 
-Размер: 4 865 байт  
-SHA-256: `67606d6b0b41951aec7c6dea2270eddc0dc2841018dd332843bfcb4634510551`
+Размер и SHA-256 будут опубликованы после автоматической сборки.
 
 ## Установка
 
@@ -28,7 +27,7 @@ ZIP содержит updater и инструкцию; сам клиент заг
 - Mock runtime smoke test прошёл.
 - SHA-256 и размеры файлов совпадают с манифестом.
 - Проверка сборки: [GitHub Actions 50788332161](https://github.com/Liberator481993/-ArzMarket-Builds/actions/runs/50788332161).
-- **На реальном устройстве версия 0.1.11 ещё не проверена.** Получение настоящего CEF-пакета и API-данных требует теста в Arizona Mobile.
+- **На реальном устройстве версия 0.1.26 ещё не проверена.** В версии добавлена обработка Arizona CEF `onArizonaLoadJs` / `onArizonaLoadHtml` для поиска одноразового игрового API-токена; требуется один тест в Arizona Mobile.
 
 ## Совместимость
 
