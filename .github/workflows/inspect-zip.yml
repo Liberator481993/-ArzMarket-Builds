@@ -9,7 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect archive and expose source for review
+      - name: Install LuaJIT
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y luajit
+      - name: Verify archive and run LuaJIT smoke tests
         run: |
           python3 - <<'PY'
           import zipfile, pathlib, hashlib
@@ -21,10 +25,12 @@ jobs:
               bad=z.testzip()
               print("ZIP_INTEGRITY:", "OK" if bad is None else "BAD:"+bad)
               print("ENTRIES:", len(z.infolist()))
-              for i in z.infolist():
-                  print(f"{i.file_size:>9}  {i.filename}")
-              for name in ["release/ArzMarket_Neo.lua", "ArzMarket_Updater.lua", "tests/client_smoke.lua", "release/update.json"]:
-                  print("\\n========== FILE: "+name+" ==========")
-                  data=z.read(name)
-                  print(data.decode("utf-8", errors="replace"))
+              z.extractall(".")
           PY
+          echo "=== LuaJIT syntax checks ==="
+          luajit -b release/ArzMarket_Neo.lua /tmp/client.luac
+          luajit -b ArzMarket_Updater.lua /tmp/updater.luac
+          luajit -b tests/client_smoke.lua /tmp/smoke.luac
+          echo "LUAJIT_SYNTAX_OK"
+          echo "=== Mock runtime smoke test ==="
+          luajit tests/client_smoke.lua
