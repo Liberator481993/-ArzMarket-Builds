@@ -8,8 +8,8 @@
 
 [Скачать ArzMarket-0.1.11-NeoMloader.zip](https://raw.githubusercontent.com/Liberator481993/-ArzMarket-Builds/main/releases/ArzMarket-0.1.11-NeoMloader.zip)
 
-Размер: 4 866 байт  
-SHA-256: `e3e5dc3ff0a8fdac9a6e89f3071beaf84bd04ba336ed83057021e9a45d8527ca`
+Размер: 4 865 байт  
+SHA-256: `67606d6b0b41951aec7c6dea2270eddc0dc2841018dd332843bfcb4634510551`
 
 ## Установка
 
