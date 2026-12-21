@@ -1,10 +1,6 @@
-name: Build verified ArzMarket release
+name: Build ArzMarket installer
 
-on:
-  push:
-    paths:
-      - ".github/workflows/build-release.yml"
-  workflow_dispatch:
+on: push
 
 permissions:
   contents: write
