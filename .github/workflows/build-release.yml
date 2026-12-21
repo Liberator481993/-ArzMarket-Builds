@@ -45,7 +45,7 @@ jobs:
           The updater writes diagnostics to LogArz.txt.
           The game API token is stored locally in ArzMarketAuth.json and is not included in logs.
           EOF
-          printf "\\nSource commit: %s\\n" "$SOURCE_SHA" >> stage/README_INSTALL.txt
+          printf "\nSource commit: %s\n" "$SOURCE_SHA" >> stage/README_INSTALL.txt
       - name: Validate manifest, checksums and Lua runtime
         shell: bash
         run: |
