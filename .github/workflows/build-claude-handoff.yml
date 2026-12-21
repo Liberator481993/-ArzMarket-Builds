@@ -1,0 +1,83 @@
+name: Build Claude ArzMarket handoff bundle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout builds repository
+        uses: actions/checkout@v4
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+        with:
+          repository: Liberator481993/ArzMarket-NeoMloader
+          ref: main
+          path: source
+      - name: Assemble handoff package
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="Claude-ArzMarket-Handoff"
+          mkdir -p "$ROOT/src/release" "$ROOT/src/tests" "$ROOT/src/data" "$ROOT/evidence"
+          cp source/release/ArzMarket_Neo.lua "$ROOT/src/release/"
+          cp source/ArzMarket_Updater.lua "$ROOT/src/"
+          cp source/release/update.json "$ROOT/src/release/"
+          cp source/tests/client_smoke.lua "$ROOT/src/tests/"
+          cp source/README.md "$ROOT/src/"
+          cp source/data/items.json "$ROOT/src/data/"
+          cp source/HANDOFF.md "$ROOT/"
+          cp source/CLAUDE_PROMPT.md "$ROOT/"
+          cp source/evidence/LogArz-device.txt "$ROOT/evidence/"
+          SOURCE_SHA="$(git -C source rev-parse HEAD)"
+          cat > "$ROOT/README_FIRST.txt" <<EOF
+          CLAUDE HANDOFF BUNDLE — ARZMARKET / ARIZONA MOBILE / NEOMLOADER
+          Source commit: $SOURCE_SHA
+
+          Start with CLAUDE_PROMPT.md. Read HANDOFF.md, then inspect every file in src/.
+          The device log is in evidence/LogArz-device.txt.
+
+          Security: do not ask for or disclose ArzMarketAuth.json, ArzMarketPremium.json,
+          game API tokens, premium keys, UserTempKey values, cookies, or raw packet dumps.
+          The included diagnostic log is redacted and does not contain those secrets.
+
+          Scope: identify how Arizona Mobile 17.9.8 exposes event.api.setToken to
+          NeoMloader v1.0.85 on Android. The premium Marketplace key is already valid.
+          Token capture and live market requests are not yet proven on the device.
+
+          Important: HANDOFF.md documents a version/manifest mismatch observed in main.
+          Recompute exact UTF-8 byte lengths and SHA-256 from these included files.
+          Do not assume the release manifest is valid until checked.
+          EOF
+          find "$ROOT" -type f -print0 | sort -z | xargs -0 sha256sum > "$ROOT/SHA256SUMS.txt"
+          rm -f Claude-ArzMarket-Handoff.zip
+          find "$ROOT" -type f -exec touch -t 198001010000 {} +
+          touch -t 198001010000 "$ROOT"
+          zip -X -9 -r Claude-ArzMarket-Handoff.zip "$ROOT"
+          unzip -t Claude-ArzMarket-Handoff.zip
+          sha256sum Claude-ArzMarket-Handoff.zip
+      - name: Publish bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Claude-ArzMarket-Handoff.zip
+          if git diff --cached --quiet; then
+            echo "Handoff ZIP already current."
+          else
+            git commit -m "Build Claude ArzMarket technical handoff ZIP [skip ci]"
+            git push
+          fi
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Claude-ArzMarket-Handoff
+          path: Claude-ArzMarket-Handoff.zip
+          if-no-files-found: error
